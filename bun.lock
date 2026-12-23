@@ -10,7 +10,9 @@
       "dependencies": {
         "@opentui/core": "^0.9.17",
         "@opentui/react": "^0.9.17",
+        "opentui-spinner": "^0.0.7",
         "react": "^19.3.1",
+        "react-router": "^8.5.5",
       },
       "devDependencies": {
         "@types/bun": "1.4.4",
@@ -42,6 +44,8 @@
 
     "@opentui/react": ["@opentui/react@0.9.19", "https://npme.walmart.com:443/artifactory/api/npm/npme-npm/@opentui/react/-/react-0.9.19.tgz", { "dependencies": { "@opentui/core": "0.9.19", "react-reconciler": "^0.33.0" }, "peerDependencies": { "react": ">=19.2.0", "react-devtools-core": "^7.0.1", "ws": "^8.18.0" } }, "sha512-bwPXl2tCNxIJQ3+GnIBpdRg3xDGbuytUIYHqUFgRb0rVh03ajvqk2GjOLQSI5qaL7VrPSOWfjlcLfSrxOZDGOg=="],
 
+    "@remix-run/route-pattern": ["@remix-run/route-pattern@0.22.1", "https://npme.walmart.com:443/artifactory/api/npm/npme-npm/@remix-run/route-pattern/-/route-pattern-0.22.1.tgz", {}, "sha512-czdGJWh09Lapvcqt7Vb09KlrU2PhRJ8xQaI+AItTuD9aDJ5MAgxnS38lnys6Ll+6RJEqPiaUqTwIQhVLwFvv+w=="],
+
     "@types/bun": ["@types/bun@1.4.4", "https://npme.walmart.com:443/artifactory/api/npm/npme-npm/@types/bun/-/bun-1.4.4.tgz", { "dependencies": { "bun-types": "1.4.4" } }, "sha512-9wkRDXUXK124pEnAutE6n/l18j+i9GC5IAHK8TmX/2nlySETmky0OU6yL5U8pW1AoKh++AN9auDCr647BfurjQ=="],
 
     "@types/node": ["@types/node@26.6.12", "https://npme.walmart.com:443/artifactory/api/npm/npme-npm/@types/node/-/node-26.6.12.tgz", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg=="],
@@ -54,6 +58,10 @@
 
     "bun-types": ["bun-types@1.4.4", "https://npme.walmart.com:443/artifactory/api/npm/npme-npm/bun-types/-/bun-types-1.4.4.tgz", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-yjrJh5oGX7mMPKGd19YXyIjmEuj4G4zNC30bs7PM9Az7NQ3ndF3j6hbeRdvJTRQEhJ/FYQwW0a2moweEi2hMxQ=="],
 
+    "cli-spinners": ["cli-spinners@3.4.0", "https://npme.walmart.com:443/artifactory/api/npm/npme-npm/cli-spinners/-/cli-spinners-3.4.0.tgz", {}, "sha512-bXfOC4QcT1tKXGorxL3wbJm6XJPDqEnij2gQ2m7ESQuE+/z9YFIWnl/5RpTiKWbMq3EVKR4fRLJGn6DVfu0mpw=="],
+
+    "cookie-es": ["cookie-es@3.1.1", "https://npme.walmart.com:443/artifactory/api/npm/npme-npm/cookie-es/-/cookie-es-3.1.1.tgz", {}, "sha512-UaXxwISYJPTr9hwQxMFYZ7kNhSXboMXP+Z3TRX6f1/NyaGPfuNUZOWP1pUEb75B2HjfklIYLVRfWiFZJyC6Npg=="],
+
     "csstype": ["csstype@3.2.4", "https://npme.walmart.com:443/artifactory/api/npm/npme-npm/csstype/-/csstype-3.2.4.tgz", {}, "sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ=="],
 
     "diff": ["diff@9.0.0", "https://npme.walmart.com:443/artifactory/api/npm/npme-npm/diff/-/diff-9.0.0.tgz", {}, "sha512-svtcdpS8CgJyqAjEQIXdb3OjhFVVYjzGAPO8WGCmRbrml64SPw/jJD4GoE98aR7r25A0XcgrK3F02yw9R/vhQw=="],
@@ -62,11 +70,15 @@
 
     "get-east-asian-width": ["get-east-asian-width@1.7.0", "https://npme.walmart.com:443/artifactory/api/npm/npme-npm/get-east-asian-width/-/get-east-asian-width-1.7.0.tgz", {}, "sha512-XjH1AECxf0giL2V1aU8vKyRR2ppRUb5c0EvT7zuJTokQ74bNo52zOtghqdWIqrhUD79fo3x0WfKZdOqxF6LG1Q=="],
 
+    "opentui-spinner": ["opentui-spinner@0.0.7", "https://npme.walmart.com:443/artifactory/api/npm/npme-npm/opentui-spinner/-/opentui-spinner-0.0.7.tgz", { "dependencies": { "cli-spinners": "^3.3.0" }, "peerDependencies": { "@opentui/core": "^0.3.4", "@opentui/react": "^0.3.4", "@opentui/solid": "^0.3.4", "typescript": "^5" }, "optionalPeers": ["@opentui/react", "@opentui/solid"] }, "sha512-nPzwAvJG+y9rVEwwHLHqbsMzLnIk2zw+F9LqwA7aYJvpM5gsrKC2rrGi36A+tZpA+1RnWxXeWEgVZMchnaH18Q=="],
+
     "react": ["react@19.3.1", "https://npme.walmart.com:443/artifactory/api/npm/npme-npm/react/-/react-19.3.1.tgz", {}, "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw=="],
 
     "react-devtools-core": ["react-devtools-core@7.0.1", "https://npme.walmart.com:443/artifactory/api/npm/npme-npm/react-devtools-core/-/react-devtools-core-7.0.1.tgz", { "dependencies": { "shell-quote": "^1.6.1", "ws": "^7" } }, "sha512-C3yNvRHaizlpiASzy7b9vbnBGLrhvdhl1CbdU6EnZgxPNbai60szdLtl+VL76UNOt5bOoVTOz5rNWZxgGt+Gsw=="],
 
     "react-reconciler": ["react-reconciler@0.33.0", "https://npme.walmart.com:443/artifactory/api/npm/npme-npm/react-reconciler/-/react-reconciler-0.33.0.tgz", { "dependencies": { "scheduler": "^0.27.0" }, "peerDependencies": { "react": "^19.2.0" } }, "sha512-KetWRytFv1epdpJc3J4G75I4WrplZE5jOL7Yq0p34+OVOKF4Se7WrdIdVC45XsSSmUTlht2FM/fM1FZb1mfQeA=="],
+
+    "react-router": ["react-router@8.5.5", "https://npme.walmart.com:443/artifactory/api/npm/npme-npm/react-router/-/react-router-8.5.5.tgz", { "dependencies": { "@remix-run/route-pattern": "^0.22.1", "cookie-es": "^3.1.1" }, "peerDependencies": { "@types/react": ">=19.2.0", "@types/react-dom": ">=19.2.0", "react": ">=19.2.7", "react-dom": ">=19.2.7" }, "optionalPeers": ["@types/react", "@types/react-dom", "react-dom"] }, "sha512-32uuYM/Yc647w2J5x/nbT+WNZbdoqGdUegH0Pg51nXEGdrt5VppHQzQ1V4cACcFMpdf00ohQw16eCGZwpJvATg=="],
 
     "scheduler": ["scheduler@0.27.0", "https://npme.walmart.com:443/artifactory/api/npm/npme-npm/scheduler/-/scheduler-0.27.0.tgz", {}, "sha512-eNv+WrVbKu1f3vbYJT/xtiF5syA5HPIMtf9IgY/nKg0sWqzAUEvqY/xm7OcZc/qafLx/iO9FgOmeSAp4v5ti/Q=="],
 
