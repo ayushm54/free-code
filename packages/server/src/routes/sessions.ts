@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { zValidator } from '@hono/zod-validator';
 import { z } from "zod";
 import { findSupportedChatModel } from '@freecode/shared';
-import { db } from '@freecode/database';
+import { db } from '@freecode/database/client';
 import { Role, Mode, MessageStatus } from '@freecode/database/enums';
 
 
