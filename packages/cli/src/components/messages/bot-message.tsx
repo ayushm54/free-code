@@ -2,7 +2,7 @@ import { useTheme } from "../../providers/theme";
 
 type Props = {
     content: string;
-    model: string;
+    model?: string;
 }
 
 export function BotMessage({ content, model }: Props) {
