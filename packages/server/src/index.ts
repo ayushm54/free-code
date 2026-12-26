@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import sessions from './routes/sessions';
+import chat from './routes/chat';
 
 const app = new Hono()
 
@@ -13,7 +14,9 @@ app.onError((error, ctx) => {
     return ctx.json({ error: "Internal server error" }, 500);
 });
 
-const routes = app.route("/sessions", sessions);
+const routes = app
+    .route("/sessions", sessions)
+    .route("/chat", chat);
 export type AppType = typeof routes;
 
 // idleTimeout must be high otherwise LLM tool calls might not complete

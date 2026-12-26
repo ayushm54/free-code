@@ -3,15 +3,26 @@ export type ModelPricing = {
     outputUsdPerMillionTokens: number;
 }
 
-export type SupportedProviders = "anthropic" | "openai";
+export type SupportedProviders = "anthropic" | "openai" | "local";
 
 export type SupportedChatModelDefinition = {
     id: string;
     provider: SupportedProviders;
     pricing: ModelPricing;
+    // Model name expected by the provider's API, when it differs from `id`
+    apiModelId?: string;
 }
 
 export const SUPPORTED_CHAT_MODELS = [
+    {
+        id: "gemma-4-26B-mlx-local",
+        provider: "local",
+        apiModelId: "lmstudio-community/gemma-4-26B-A4B-it-MLX-4bit",
+        pricing: {
+            inputUsdPerMillionTokens: 0,
+            outputUsdPerMillionTokens: 0
+        }
+    },
     {
         id: "claude-sonnet-4-6",
         provider: "anthropic",
@@ -70,4 +81,4 @@ export function findSupportedChatModel(modelId: string) {
     return SUPPORTED_CHAT_MODELS.find((model) => model.id === modelId);
 }
 
-export const DEFAULT_CHAT_MODEL_ID: SupportedChatModelId = "claude-sonnet-4-6";
+export const DEFAULT_CHAT_MODEL_ID: SupportedChatModelId = "gemma-4-26B-mlx-local";

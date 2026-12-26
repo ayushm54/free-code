@@ -1,13 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useLocation, useParams } from "react-router";
+import { useKeyboard } from "@opentui/react";
 import { z } from "zod";
 import type { InferResponseType } from "hono/client";
-
+import prettyMs from "pretty-ms";
+import { DEFAULT_CHAT_MODEL_ID, type SupportedChatModelId } from "@freecode/shared";
 import { SessionShell } from "../components/session-shell";
 import { UserMessage, ErrorMessage, BotMessage } from "../components/messages";
 import { useToast } from "../providers/toast";
+import { useChat, type Message, type ClientMessagePart } from "../hooks/use-chat";
 import { apiClient } from "../lib/api-client";
 import { getErrorMessage } from "../lib/http-errors";
+import { MessageStatus } from "@freecode/database/enums";
+import { useKeyboardLayer } from "../providers/keyboard-layer";
 
 
 type SessionData = InferResponseType<(typeof apiClient.sessions)[":id"]["$get"], 200>;
@@ -16,18 +21,98 @@ const sessionLocationSchema = z.object({
     session: z.custom<SessionData>((val) => val != null && typeof val === "object" && "id" in val)
 });
 
+function mapDbMessages(dbMessages: SessionData["messages"]): Message[] {
+    return dbMessages.map((msg): Message => {
+        if (msg.role === "ERROR") {
+            return { id: msg.id, role: "error", content: msg.content };
+        }
+
+        if (msg.role === "USER") {
+            return {
+                id: msg.id,
+                role: "user",
+                content: msg.content,
+                mode: msg.mode,
+                model: msg.model as SupportedChatModelId
+            }
+        }
+        return {
+            id: msg.id,
+            role: "assistant",
+            content: msg.content,
+            mode: msg.mode,
+            model: msg.model as SupportedChatModelId,
+            parts: [{ type: "text", text: msg.content }],
+            ...(msg.duration != null ? { duration: prettyMs(msg.duration * 1000) } : {}),
+            interrupted: msg.status === MessageStatus.INTERRUPTED
+        }
+
+    });
+}
+
 function ChatMessage(
-    { msg }: { msg: SessionData["messages"][number] }
+    { msg }: { msg: Message }
 ) {
-    if (msg.role === "USER") {
+    if (msg.role === "user") {
         return <UserMessage message={msg.content} />;
     }
 
-    if (msg.role === "ERROR") {
+    if (msg.role === "error") {
         return <ErrorMessage message={msg.content} />;
     }
 
-    return <BotMessage content={msg.content} model={msg.model} />;
+    return <BotMessage
+        parts={msg.parts}
+        model={msg.model}
+        mode={msg.mode}
+        duration={msg.duration}
+        streaming={false}
+        interrupted={msg.interrupted}
+    />;
+}
+
+function SessionChat({ session }: { session: SessionData }) {
+    const [initalMessages] = useState(() => mapDbMessages(session.messages));
+    const { messages, streamingState, submit, abort, interrupt } = useChat(session.id, initalMessages)
+    const { isTopLayer } = useKeyboardLayer();
+
+    // stop any pending reply when user leaves this session
+    useEffect(() => {
+        return () => abort();
+    }, [abort]);
+
+    // Enable the user to cancel a reply even before first streamed chunk arrives
+    useKeyboard((key) => {
+        if (key.name === "escape"
+            && isTopLayer("base")
+            && streamingState.status === "streaming") {
+            key.preventDefault();
+            interrupt();
+        }
+    });
+
+    return (
+        <SessionShell
+            onSubmit={(text) =>
+                submit({ userText: text, mode: "BUILD", model: DEFAULT_CHAT_MODEL_ID })
+            }
+            loading={streamingState.status === "streaming"}
+            interruptible={streamingState.status === "streaming"}>
+            {messages.map((msg) => (
+                <ChatMessage key={msg.id} msg={msg} />
+            ))}
+            {streamingState.status === "streaming"
+                && streamingState.parts.length > 0
+                && (
+                    <BotMessage
+                        parts={streamingState.parts}
+                        model={streamingState.model}
+                        mode={streamingState.mode}
+                        streaming
+                    />
+                )}
+        </SessionShell>
+    )
 }
 
 export function Session() {
@@ -81,14 +166,8 @@ export function Session() {
     }, [prefetched, id, toast, navigate]);
 
     if (!session) return (
-        <SessionShell onSubmit={() => { }} inputDisabled loading/>
+        <SessionShell onSubmit={() => { }} inputDisabled loading />
     );
 
-    return (
-        <SessionShell onSubmit={() => { }} inputDisabled>
-            {session.messages.map((msg) => (
-                <ChatMessage key={msg.id} msg={msg} />
-            ))}
-        </SessionShell>
-    );
+    return <SessionChat key={session.id} session={session} />;
 }
