@@ -20,7 +20,7 @@ type DialogSearchListProps<T> = {
     items: T[];
     selectedItem?: T;
     onSelect: (item: T) => void;
-    onHighlight: (item: T) => void;
+    onHighlight?: (item: T) => void;
     filterFn: (item: T, query: string) => boolean;
     renderItem: (item: T, isSelected: boolean) => ReactNode;
     getKey: (item: T) => string;
