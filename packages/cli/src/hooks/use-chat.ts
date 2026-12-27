@@ -1,3 +1,4 @@
+import { ClientToolCallPart } from './use-chat';
 import { useState, useRef, useCallback, useEffect } from "react";
 import { EventSourceParserStream } from "eventsource-parser/stream";
 import prettyMs from "pretty-ms";
@@ -7,7 +8,20 @@ import { getErrorMessage } from "../lib/http-errors";
 import type { Mode } from "@freecode/database/enums";
 import { chatStreamEventSchema, type SupportedChatModelId } from "@freecode/shared";
 
-export type ClientMessagePart = { type: "text", text: string };
+
+export type ClientToolCallPart = {
+    type: "tool-call";
+    id: string;
+    name: string;
+    result?: string;
+    args: Record<string, unknown>;
+    status: "calling" | "done";
+}
+
+export type ClientMessagePart =
+    | { type: "text", text: string }
+    | ClientToolCallPart
+    | { type: "reasoning", text: string }
 
 export type Message =
     | {
@@ -172,6 +186,42 @@ export function useChat(
                 break;
             }
             switch (event.type) {
+                case "reasoning-delta": {
+                    const last = parts[parts.length - 1];
+                    if (last && last.type === "reasoning") {
+                        last.text += event.text;
+                    } else {
+                        parts.push({
+                            type: "reasoning",
+                            text: event.text
+                        });
+                    }
+                    emitParts(activeStream.requestId, parts);
+                    break;
+                }
+                case "tool-call": {
+                    parts.push({
+                        type: "tool-call",
+                        id: event.toolCallId,
+                        name: event.toolName,
+                        args: event.args,
+                        status: "calling"
+                    });
+                    emitParts(activeStream.requestId, parts);
+                    break;
+                }
+                case "tool-result": {
+                    const toolCallPart =
+                        parts.find((p): p is ClientToolCallPart =>
+                            p.type === "tool-call" && p.id === event.toolCallId
+                    );
+                    if (toolCallPart) {
+                        toolCallPart.result = event.result;
+                        toolCallPart.status = "done";
+                    }
+                    emitParts(activeStream.requestId, parts);
+                    break;
+                }
                 case "text-delta": {
                     const last = parts[parts.length - 1];
                     if (last && last.type === "text") {

@@ -3,14 +3,16 @@ import { useNavigate, useLocation } from "react-router";
 import { z } from "zod";
 import { UserMessage } from "../components/messages";
 import { SessionShell } from "../components/session-shell";
-import { DEFAULT_CHAT_MODEL_ID } from "@freecode/shared";
+import { Mode } from "@freecode/database/enums";
 import { useToast } from "../providers/toast";
 import { apiClient } from "../lib/api-client";
 import { getErrorMessage } from "../lib/http-errors";
 
 
 const newSessionStateSchema = z.object({
-    message: z.string()
+    message: z.string(),
+    mode: z.enum(Mode),
+    model: z.string(),
 });
 
 export function NewSession() {
@@ -46,9 +48,9 @@ export function NewSession() {
                         cwd: process.cwd(),
                         initialMessage: {
                             role: "USER",
-                            mode: "BUILD",
                             content: state.message,
-                            model: DEFAULT_CHAT_MODEL_ID
+                            model: state.model,
+                            mode: state.mode
                         }
                     }
                 });
@@ -89,7 +91,7 @@ export function NewSession() {
 
     return (
         <SessionShell onSubmit={() => { }} inputDisabled loading>
-            <UserMessage message={state.message} />
+            <UserMessage message={state.message} mode={state.mode} />
         </SessionShell>
     );
 }
